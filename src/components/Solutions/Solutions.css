@@ -1,0 +1,426 @@
+/* ── Solutions Section ─────────────────────────────────────── */
+.solutions {
+  background-color: #f8fafc; /* matching previous sections */
+  padding: 0 24px 100px 24px; /* clean spacing flowing right from Problems */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.solutions__container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.solutions__main-title {
+  color: #de8924; /* matching the image's golden/orange shade */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 64px 0;
+  text-align: left;
+}
+
+/* ── Solution Row ─────────────────────────────────────────── */
+.solutions__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  margin-bottom: 80px;
+  width: 100%;
+}
+
+.solutions__row:last-child {
+  margin-bottom: 0;
+}
+
+/* Alternating Reverse Row layout on desktop */
+.solutions__row--reverse {
+  flex-direction: row-reverse;
+}
+
+/* ── Image Container ──────────────────────────────────────── */
+.solutions__image-container {
+  flex: 0 0 48%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  padding: 16px 8px; /* added padding to give breathing room for hover scale/translate and shadows */
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mockup Image */
+.solutions__mockup {
+  max-width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 16px;
+  /* blends the white image background into the section's background */
+  mix-blend-mode: multiply;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover Zoom effect on mockups */
+.solutions__image-container:hover {
+  transform: translateY(-6px);
+}
+
+.solutions__image-container:hover .solutions__mockup {
+  transform: scale(1.04);
+}
+
+/* Double image container for side-by-side mockups */
+.solutions__image-container--double {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Individual side-by-side phone mockups with realistic device frame */
+.solutions__mockup-half {
+  flex: 0 1 calc(50% - 10px);
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 24px;
+  border: 6px solid #191f2c; /* device steel border */
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.08), 
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  background-color: #ffffff;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle stagger or hover effect on the half mockups */
+.solutions__image-container--double:hover .solutions__mockup-half {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 
+    0 16px 32px rgba(0, 0, 0, 0.12), 
+    0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Video inside phone frame */
+.solutions__mockup-video {
+  object-fit: cover; /* crop to fill the phone frame properly */
+  background-color: #000000;
+}
+
+/* Single phone mockup with realistic device border */
+.solutions__mockup-single-phone {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 24px;
+  border: 6px solid #191f2c; /* device steel border */
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.08), 
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  background-color: #ffffff;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover zoom/lift on single phone */
+.solutions__image-container:hover .solutions__mockup-single-phone {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 
+    0 16px 32px rgba(0, 0, 0, 0.12), 
+    0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Column layout to stack Suno and Bolo cards vertically */
+.solutions__cards-column {
+  flex: 0 0 46%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* spacing between cards */
+}
+
+/* Custom width splits and stretch height for Suno/Bolo row */
+.solutions__row--single-mockup .solutions__cards-column {
+  flex: 0 0 64%; /* expand card width */
+  align-self: stretch; /* stretches column to match mockup height */
+}
+
+.solutions__row--single-mockup .solutions__image-container {
+  flex: 0 0 30%; /* align mockup container */
+}
+
+.solutions__row--single-mockup .solutions__card {
+  flex: 1; /* expand cards to fill height equally */
+  justify-content: center; /* center content vertically inside card */
+  padding: 36px 48px; /* balanced padding */
+}
+
+/* Sila Connected phone frame wrapper */
+.solutions__mockup-phone-wrapper {
+  position: relative;
+  overflow: hidden;
+  background-color: #000000;
+  aspect-ratio: 9 / 19.5;
+  width: 100%;
+  max-width: 200px;
+  height: 400px; /* match solutions__mockup-half max-height */
+  border-radius: 24px;
+  border: 6px solid #191f2c; /* device steel border */
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.08), 
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solutions__image-container--double:hover .solutions__mockup-phone-wrapper {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 
+    0 16px 32px rgba(0, 0, 0, 0.12), 
+    0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Video filling the phone mockup screen */
+.solutions__phone-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Interactive Call UI Overlay */
+.solutions__phone-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 12px;
+  box-sizing: border-box;
+}
+
+.solutions__phone-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 11px;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.solutions__phone-back,
+.solutions__phone-close {
+  display: flex;
+  align-items: center;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.solutions__phone-selfview {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  width: 36px;
+  height: 48px;
+  background-color: #e2e8f0;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.solutions__phone-captions {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.solutions__phone-captions p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.solutions__phone-controls {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.solutions__phone-btn-hangup {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+  transition: transform 0.2s;
+}
+
+.solutions__phone-btn-hangup:hover {
+  transform: scale(1.1);
+}
+
+/* ── Bordered Text Card ────────────────────────────────────── */
+.solutions__card {
+  flex: 0 0 46%;
+  background-color: #ffffff;
+  border: 2px solid #de8924; /* matching the gold outline in the image */
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.01),
+    0 20px 40px rgba(42, 157, 157, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover effect on bordered text card */
+.solutions__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 15px 40px rgba(222, 137, 36, 0.08),
+    0 30px 60px rgba(0, 0, 0, 0.02);
+}
+
+/* Card Title */
+.solutions__card-title {
+  color: #de8924; /* brand gold */
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Card Description */
+.solutions__card-desc {
+  color: #1e293b; /* slate-800 charcoal for readability */
+  font-size: clamp(1.025rem, 1.8vw, 1.1rem);
+  line-height: 1.65;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 900px) {
+  .solutions__row {
+    flex-direction: column !important; /* Stack vertically on tablet/mobile */
+    gap: 40px;
+    margin-bottom: 64px;
+  }
+  
+  .solutions__image-container,
+  .solutions__card,
+  .solutions__cards-column {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  
+  /* Text card comes first, then mockup image below it for mobile */
+  .solutions__row {
+    display: flex;
+    flex-direction: column-reverse !important; 
+  }
+  
+  .solutions__card {
+    padding: 36px;
+  }
+
+  .solutions__cards-column {
+    gap: 24px;
+    align-self: auto !important; /* Reset vertical stretch on mobile stacking */
+  }
+}
+
+@media (max-width: 768px) {
+  .solutions {
+    padding: 0 20px 64px 20px;
+  }
+  
+  .solutions__main-title {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .solutions {
+    padding: 0 16px 48px 16px;
+  }
+  
+  .solutions__main-title {
+    margin-bottom: 28px;
+  }
+  
+  .solutions__card {
+    padding: 28px 24px;
+    border-radius: 16px;
+  }
+  
+  .solutions__row {
+    margin-bottom: 48px;
+  }
+
+  .solutions__mockup-half {
+    border-radius: 16px;
+    border-width: 4px; /* thinner frame on small devices */
+  }
+
+  .solutions__mockup-single-phone {
+    border-radius: 16px;
+    border-width: 4px;
+  }
+
+  .solutions__mockup-phone-wrapper {
+    border-radius: 16px;
+    border-width: 4px;
+    height: 320px; /* shorter height on small phones */
+  }
+
+  .solutions__cards-column {
+    gap: 16px;
+  }
+}

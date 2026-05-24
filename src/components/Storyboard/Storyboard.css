@@ -1,0 +1,162 @@
+/* ── Storyboard Section ───────────────────────────────────────── */
+.storyboard {
+  background-color: #ffffff; /* Alternating section color from Journey (#f8fafc) */
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.storyboard__container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.storyboard__section-title {
+  color: #de8924; /* brand golden/orange color */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 32px 0;
+  line-height: 1.25;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.storyboard__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 40px;
+  width: 100%;
+  /* premium shadow styling matching other cards */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  
+  /* Entrance animation */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: storyboardFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storyboard__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Slide Container & Image ──────────────────────────────── */
+.storyboard__slide-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.storyboard__image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: storyboardImgFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.storyboard__image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  display: block;
+}
+
+/* ── Slider Dots ──────────────────────────────────────────── */
+.storyboard__dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+  width: 100%;
+}
+
+.storyboard__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background-color: #d1d5db;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.storyboard__dot:hover {
+  transform: scale(1.15);
+}
+
+.storyboard__dot--active {
+  background-color: #374151;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes storyboardFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes storyboardImgFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .storyboard {
+    padding: 64px 20px;
+  }
+
+  .storyboard__card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  
+  .storyboard__dots {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .storyboard {
+    padding: 48px 16px;
+  }
+
+  .storyboard__card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

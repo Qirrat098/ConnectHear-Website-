@@ -1,0 +1,121 @@
+/* ── Overview Section ──────────────────────────────────────── */
+.overview {
+  background-color: #f8fafc; /* light clean background to make the white card pop */
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.overview__container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── White Card ───────────────────────────────────────────── */
+.overview__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 64px 80px;
+  width: 100%;
+  max-width: 960px;
+  /* soft premium shadows with a hint of brand teal for depth */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  gap: 56px; /* spacing between Project Overview and How Might We sections */
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  
+  /* Initial entrance animation state */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: overviewFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+/* Subtle premium hover effect for the card */
+.overview__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Content Group ────────────────────────────────────────── */
+.overview__group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Titles (Orange/Golden Color) ─────────────────────────── */
+.overview__title {
+  color: #de8924; /* matching the image's golden/orange shade */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* ── Paragraph Text ───────────────────────────────────────── */
+.overview__text {
+  color: #334155; /* Slate-700 for a readable, modern charcoal appearance */
+  font-size: clamp(1.05rem, 1.8vw, 1.125rem);
+  line-height: 1.7;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+/* ── Animation Keyframes ──────────────────────────────────── */
+@keyframes overviewFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .overview {
+    padding: 64px 20px;
+  }
+  
+  .overview__card {
+    padding: 48px 40px;
+    gap: 40px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overview {
+    padding: 48px 16px;
+  }
+  
+  .overview__card {
+    padding: 36px 24px;
+    gap: 36px;
+    border-radius: 16px;
+  }
+  
+  .overview__title {
+    font-size: 1.5rem;
+  }
+  
+  .overview__text {
+    font-size: 0.975rem;
+    line-height: 1.6;
+  }
+}

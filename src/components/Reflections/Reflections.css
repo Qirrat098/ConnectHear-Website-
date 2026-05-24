@@ -1,0 +1,136 @@
+/* ── Reflections Section ──────────────────────────────────── */
+.reflections {
+  background-color: #f7cb99; /* peach/orange base color */
+  background: linear-gradient(135deg, #f9d1a3 0%, #f4bc80 100%);
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 24px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Background blob decorations matching the design mockup */
+.reflections__blob {
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.reflections__blob--top-left {
+  width: 70vw;
+  max-width: 800px;
+  height: 70vw;
+  max-height: 800px;
+  background-color: #e89543;
+  top: -35vw;
+  left: -20vw;
+  opacity: 0.95;
+  filter: blur(1px);
+}
+
+.reflections__blob--bottom-left {
+  width: 50vw;
+  max-width: 500px;
+  height: 50vw;
+  max-height: 500px;
+  background-color: #fedfae;
+  bottom: -25vw;
+  left: -20vw;
+  opacity: 0.8;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.reflections__container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Heading (Reflections Title) ──────────────────────────── */
+.reflections__title {
+  color: #dd6236; /* vibrant warm red-orange */
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 40px 0;
+  line-height: 1.15;
+}
+
+/* ── Content Group ────────────────────────────────────────── */
+.reflections__content {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+}
+
+.reflections__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Author Name */
+.reflections__author {
+  color: #1e293b; /* Dark Slate-800 for author names */
+  font-size: clamp(1.15rem, 2vw, 1.3rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Reflection text paragraphs */
+.reflections__text {
+  color: #1a1a1a; /* readable dark charcoal */
+  font-size: clamp(1.05rem, 1.8vw, 1.125rem);
+  line-height: 1.65;
+  font-weight: 500; /* slightly bolder for readability on peach background */
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .reflections {
+    padding: 80px 20px;
+  }
+  
+  .reflections__container {
+    max-width: 100%;
+  }
+
+  .reflections__content {
+    gap: 32px;
+  }
+  
+  .reflections__title {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reflections {
+    padding: 60px 16px;
+  }
+
+  .reflections__content {
+    gap: 24px;
+  }
+
+  .reflections__blob--top-left {
+    width: 100vw;
+    height: 100vw;
+    top: -50vw;
+    left: -30vw;
+  }
+}

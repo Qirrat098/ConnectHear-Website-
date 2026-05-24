@@ -1,0 +1,234 @@
+/* ── Usability Testing Section ────────────────────────────────── */
+.usability {
+  background-color: #f8fafc;
+  /* Alternating section background color */
+  padding: 0 24px 100px 24px;
+  /* clean spacing flowing right from HighFidelity */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.usability__container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.usability__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 64px 80px;
+  width: 100%;
+  max-width: 960px;
+  /* soft premium shadows matching other cards */
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+
+  display: flex;
+  flex-direction: column;
+
+  /* Initial entrance animation state */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: usabilityFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.usability__card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.usability__title {
+  color: #de8924;
+  /* brand golden/orange shade */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 28px 0;
+  line-height: 1.25;
+}
+
+/* ── Introduction & General Text ──────────────────────────── */
+.usability__intro {
+  color: #334155;
+  /* Slate-700 charcoal */
+  font-size: clamp(1.05rem, 1.8vw, 1.125rem);
+  line-height: 1.75;
+  font-weight: 400;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.005em;
+}
+
+.usability__text {
+  color: #475569;
+  /* Slate-600 */
+  font-size: clamp(1rem, 1.8vw, 1.05rem);
+  line-height: 1.7;
+  font-weight: 400;
+  margin: 0 0 36px 0;
+  letter-spacing: -0.005em;
+}
+
+/* ── Subheading ───────────────────────────────────────────── */
+.usability__subheading {
+  color: #1e293b;
+  /* Slate-800 */
+  font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+/* ── Insights List ────────────────────────────────────────── */
+.usability__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── List Item ────────────────────────────────────────────── */
+.usability__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.usability__item:hover {
+  transform: translateX(8px);
+}
+
+/* Custom Bullet (Golden Orange) */
+.usability__bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #de8924;
+  flex-shrink: 0;
+  margin-top: 8px;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.usability__item:hover .usability__bullet {
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(222, 137, 36, 0.6);
+}
+
+/* Item Text */
+.usability__item-text {
+  color: #334155;
+  /* Slate-700 */
+  font-size: clamp(1.025rem, 1.8vw, 1.1rem);
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+/* ── Animation Keyframes ──────────────────────────────────── */
+@keyframes usabilityFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .usability {
+    padding: 0 20px 64px 20px;
+  }
+
+  .usability__card {
+    padding: 48px 40px;
+    border-radius: 20px;
+  }
+
+  .usability__title {
+    margin-bottom: 24px;
+  }
+
+  .usability__intro {
+    margin-bottom: 18px;
+  }
+
+  .usability__text {
+    margin-bottom: 28px;
+  }
+
+  .usability__subheading {
+    margin-bottom: 20px;
+  }
+
+  .usability__list {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .usability {
+    padding: 0 16px 48px 16px;
+  }
+
+  .usability__card {
+    padding: 36px 24px;
+    border-radius: 16px;
+  }
+
+  .usability__title {
+    margin-bottom: 20px;
+  }
+
+  .usability__intro {
+    font-size: 0.975rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .usability__text {
+    font-size: 0.925rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+
+  .usability__subheading {
+    font-size: 0.975rem;
+    margin-bottom: 16px;
+  }
+
+  .usability__list {
+    gap: 14px;
+  }
+
+  .usability__item {
+    gap: 12px;
+  }
+
+  .usability__bullet {
+    margin-top: 6px;
+  }
+
+  .usability__item-text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}

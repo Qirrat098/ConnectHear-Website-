@@ -1,0 +1,249 @@
+/* ── Final Iterations Section ────────────────────────────────── */
+.iterations {
+  background-color: #ffffff; /* Alternating section background color */
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.iterations__container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.iterations__section-title {
+  color: #de8924; /* brand golden/orange color */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 32px 0;
+  line-height: 1.25;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.iterations__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 40px;
+  width: 100%;
+  /* premium shadow styling matching other cards */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  
+  /* Entrance animation */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: iterationsFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iterations__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Flow Wrapper & Groups ────────────────────────────────── */
+.iterations__flow-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 16px 8px;
+  
+  /* Custom scrollbar styling for a cleaner look */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.iterations__flow-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.iterations__flow-wrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.iterations__flow-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.iterations__flow-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Grouping classes */
+.iterations__left-group {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.iterations__right-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Phone Wrapper */
+.iterations__phone-wrapper {
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.iterations__phone-wrapper:hover {
+  transform: translateY(-6px);
+}
+
+.iterations__phone-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Transition Group (Middle Column) */
+.iterations__transition-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 280px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  user-select: none;
+}
+
+.iterations__transition-title {
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.iterations__transition-desc {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin-top: 12px;
+}
+
+.iterations__arrow-container {
+  width: 160px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iterations__arrow-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Divider between iterations */
+.iterations__divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(222, 137, 36, 0) 0%, rgba(222, 137, 36, 0.25) 50%, rgba(222, 137, 36, 0) 100%);
+  margin: 48px 0;
+  width: 100%;
+}
+
+/* ── Hint ─────────────────────────────────────────────────── */
+.iterations__hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes iterationsFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iterationsImgFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (min-width: 1100px) {
+  /* On wide desktop screens, we center it and hide the hint */
+  .iterations__flow-wrapper {
+    justify-content: space-around;
+    overflow-x: visible;
+  }
+  
+  .iterations__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .iterations {
+    padding: 64px 20px;
+  }
+
+  .iterations__card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .iterations__hint {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .iterations {
+    padding: 48px 16px;
+  }
+
+  .iterations__card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

@@ -1,0 +1,204 @@
+/* ── User Flows Section ───────────────────────────────────────── */
+.uf {
+  background-color: #ffffff; /* Alternating section background color */
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.uf__container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.uf__section-title {
+  color: #de8924; /* brand golden/orange color */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px 0;
+  line-height: 1.25;
+}
+
+/* ── Description ──────────────────────────────────────────── */
+.uf__description {
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 0 40px 0;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.uf__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 40px;
+  width: 100%;
+  /* premium shadow styling matching other cards */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  
+  /* Entrance animation */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: ufFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uf__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Slide Container & Image ──────────────────────────────── */
+.uf__slide-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 24px;
+  
+  /* Custom scrollbar styling for a cleaner look */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.uf__slide-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.uf__slide-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.uf__slide-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.uf__slide-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.uf__image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: ufImgFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.uf__image {
+  min-width: 1100px; /* guarantees readability of the flowchart text */
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Slider Dots ──────────────────────────────────────────── */
+.uf__dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+  width: 100%;
+}
+
+.uf__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background-color: #d1d5db;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.uf__dot:hover {
+  transform: scale(1.15);
+}
+
+.uf__dot--active {
+  background-color: #374151;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes ufFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ufImgFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (min-width: 1248px) {
+  /* On wide desktop screens, we let it scale to fit without overflow */
+  .uf__image {
+    min-width: unset;
+  }
+}
+
+@media (max-width: 768px) {
+  .uf {
+    padding: 64px 20px;
+  }
+
+  .uf__card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .uf__description {
+    margin-bottom: 28px;
+  }
+
+  .uf__dots {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .uf {
+    padding: 48px 16px;
+  }
+
+  .uf__card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+

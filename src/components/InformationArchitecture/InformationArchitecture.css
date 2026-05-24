@@ -1,0 +1,172 @@
+/* ── Information Architecture Section ─────────────────────────── */
+.ia {
+  background-color: #f8fafc; /* Alternating section background color */
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.ia__container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.ia__section-title {
+  color: #de8924; /* brand golden/orange color */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px 0;
+  line-height: 1.25;
+}
+
+/* ── Description ──────────────────────────────────────────── */
+.ia__description {
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 0 40px 0;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.ia__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 40px;
+  width: 100%;
+  /* premium shadow styling matching other cards */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  
+  /* Entrance animation */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: iaFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ia__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Image Container ──────────────────────────────────────── */
+.ia__image-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 12px;
+  
+  /* Custom scrollbar styling for a cleaner look */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.ia__image-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.ia__image-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.ia__image-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.ia__image-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.ia__image {
+  min-width: 1200px; /* guarantees readability of the flowchart text */
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Hint ─────────────────────────────────────────────────── */
+.ia__hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes iaFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (min-width: 1248px) {
+  /* On wide desktop screens, we let it scale to fit without overflow */
+  .ia__image {
+    min-width: unset;
+  }
+  
+  .ia__hint {
+    display: none; /* hide horizontal scroll hint when image fits entirely */
+  }
+}
+
+@media (max-width: 768px) {
+  .ia {
+    padding: 64px 20px;
+  }
+
+  .ia__card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .ia__description {
+    margin-bottom: 28px;
+  }
+
+  .ia__hint {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ia {
+    padding: 48px 16px;
+  }
+
+  .ia__card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

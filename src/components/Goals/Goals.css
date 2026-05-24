@@ -1,0 +1,186 @@
+/* ── Goals Section ─────────────────────────────────────────── */
+.goals {
+  background-color: #f8fafc; /* matching Overview section background */
+  padding: 0 24px 100px 24px; /* clean spacing flowing right from Overview */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.goals__container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.goals__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 64px 80px;
+  width: 100%;
+  max-width: 960px;
+  /* soft premium depth shadows matching Overview section */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  /* Initial entrance animation state */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: goalsFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle premium hover effect for the card */
+.goals__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Section Title ────────────────────────────────────────── */
+.goals__title {
+  color: #de8924; /* matching the image's golden/orange shade */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 64px 0;
+  text-align: center;
+}
+
+/* ── Goals Grid ───────────────────────────────────────────── */
+.goals__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 56px 40px;
+  width: 100%;
+}
+
+/* ── Grid Item ────────────────────────────────────────────── */
+.goals__item {
+  flex: 0 0 calc(33.333% - 40px);
+  min-width: 250px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Icon Circular Wrapper ────────────────────────────────── */
+.goals__icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #de8924;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.4s ease;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(222, 137, 36, 0.15);
+}
+
+.goals__icon-wrapper svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover effects for the individual goal items */
+.goals__item:hover {
+  transform: translateY(-4px);
+}
+
+.goals__item:hover .goals__icon-wrapper {
+  background-color: #e59535;
+  transform: scale(1.08) rotate(5deg);
+  box-shadow: 0 10px 24px rgba(222, 137, 36, 0.3);
+}
+
+.goals__item:hover .goals__icon-wrapper svg {
+  transform: scale(1.05);
+}
+
+/* ── Goal Text Title ──────────────────────────────────────── */
+.goals__item-title {
+  color: #1e293b; /* slate-800 for high readability */
+  font-size: clamp(1.05rem, 1.8vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 240px;
+  letter-spacing: -0.01em;
+}
+
+/* ── Animation Keyframes ──────────────────────────────────── */
+@keyframes goalsFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 900px) {
+  .goals__item {
+    flex: 0 0 calc(50% - 30px);
+    max-width: 300px;
+  }
+  
+  .goals__grid {
+    gap: 48px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .goals {
+    padding: 0 20px 64px 20px;
+  }
+  
+  .goals__card {
+    padding: 48px 40px;
+    border-radius: 20px;
+  }
+  
+  .goals__title {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 580px) {
+  .goals__item {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .goals__grid {
+    gap: 40px;
+  }
+  
+  .goals__card {
+    padding: 36px 24px;
+    border-radius: 16px;
+  }
+  
+  .goals__title {
+    margin-bottom: 36px;
+  }
+}

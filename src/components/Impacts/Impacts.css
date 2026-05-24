@@ -1,0 +1,150 @@
+/* ── Impacts Section ──────────────────────────────────────── */
+.impacts {
+  background-color: #f8fafc; /* Alternating section background color */
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.impacts__container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── White Card ───────────────────────────────────────────── */
+.impacts__card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  padding: 64px 80px;
+  width: 100%;
+  max-width: 960px;
+  /* soft premium shadows with depth */
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.02),
+    0 30px 60px -15px rgba(42, 157, 157, 0.05),
+    0 50px 100px -20px rgba(0, 0, 0, 0.015);
+  
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  
+  /* Initial entrance animation state */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: impactsFadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.impacts__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 15px 40px -10px rgba(0, 0, 0, 0.03),
+    0 35px 75px -15px rgba(42, 157, 157, 0.08),
+    0 60px 120px -20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Title (Orange/Golden Color) ─────────────────────────── */
+.impacts__title {
+  color: #de8924; /* brand golden/orange color */
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* ── Paragraph Text ───────────────────────────────────────── */
+.impacts__text {
+  color: #334155; /* Slate-700 modern charcoal */
+  font-size: clamp(1.05rem, 1.8vw, 1.125rem);
+  line-height: 1.7;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+/* ── List Styling ─────────────────────────────────────────── */
+.impacts__list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.impacts__list-item {
+  color: #334155;
+  font-size: clamp(1.05rem, 1.8vw, 1.125rem);
+  font-weight: 500;
+  position: relative;
+  padding-left: 28px;
+  line-height: 1.4;
+}
+
+/* Elegant bullet point dot matching the mockup style */
+.impacts__list-item::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  background-color: #334155;
+  border-radius: 50%;
+}
+
+/* ── Animation Keyframes ──────────────────────────────────── */
+@keyframes impactsFadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Styling ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .impacts {
+    padding: 64px 20px;
+  }
+  
+  .impacts__card {
+    padding: 48px 40px;
+    gap: 24px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .impacts {
+    padding: 48px 16px;
+  }
+  
+  .impacts__card {
+    padding: 36px 24px;
+    gap: 20px;
+    border-radius: 16px;
+  }
+  
+  .impacts__title {
+    font-size: 1.5rem;
+  }
+  
+  .impacts__text {
+    font-size: 0.975rem;
+    line-height: 1.6;
+  }
+
+  .impacts__list-item {
+    font-size: 0.975rem;
+    padding-left: 24px;
+  }
+}
